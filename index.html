@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Origin SEO: Clean-Slate SEO, AEO &amp; GEO Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.446.0/dist/umd/lucide.min.js"></script>
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js"></script>
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Fixed Left Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Main Navigation">
+      <div class="sidebar-header">
+        <a href="#overview" class="brand" data-route="overview">
+          <div class="brand-icon"><i data-lucide="compass" style="width:18px;height:18px;"></i></div>
+          <div class="brand-text">
+            <span class="brand-name">Origin SEO</span>
+            <span class="brand-tag">SEO · AEO · GEO Suite</span>
+          </div>
+        </a>
+        <button type="button" class="sidebar-collapse-btn" id="sidebarCollapseBtn" title="Toggle Sidebar" aria-label="Toggle Sidebar">
+          <i data-lucide="panel-left-close" style="width:16px;height:16px;"></i>
+        </button>
+      </div>
+
+      <!-- Website Selector -->
+      <div class="domain-switcher-wrap">
+        <div class="domain-switcher-label"><span>Active Website</span></div>
+        <div class="domain-select-row">
+          <select id="websiteSelector" class="domain-select" aria-label="Select Website"></select>
+          <button type="button" id="openAddDomainBtn" class="add-domain-btn" title="Add Website" aria-label="Add Website">
+            <i data-lucide="plus" style="width:15px;height:15px;"></i>
+          </button>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <button type="button" class="nav-item active" data-route="overview">
+            <i data-lucide="layout-dashboard"></i>
+            <span class="nav-item-label">Overview</span>
+          </button>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-section-label">SEO</div>
+          <button type="button" class="nav-item" data-route="keyword-research">
+            <i data-lucide="search"></i>
+            <span class="nav-item-label">Keyword Research</span>
+          </button>
+          <button type="button" class="nav-item" data-route="website-audit">
+            <i data-lucide="shield-check"></i>
+            <span class="nav-item-label">Website Audit</span>
+          </button>
+          <button type="button" class="nav-item" data-route="backlinks">
+            <i data-lucide="link-2"></i>
+            <span class="nav-item-label">Backlink Tracker</span>
+          </button>
+          <button type="button" class="nav-item" data-route="onpage-seo">
+            <i data-lucide="file-check-2"></i>
+            <span class="nav-item-label">On-Page SEO</span>
+          </button>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-section-label">AEO</div>
+          <button type="button" class="nav-item" data-route="aeo-analyzer">
+            <i data-lucide="message-square-quote"></i>
+            <span class="nav-item-label">Answer &amp; FAQ Analyzer</span>
+          </button>
+          <button type="button" class="nav-item" data-route="aeo-questions">
+            <i data-lucide="help-circle"></i>
+            <span class="nav-item-label">Question Tracker</span>
+          </button>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-section-label">GEO</div>
+          <button type="button" class="nav-item" data-route="geo-visibility">
+            <i data-lucide="sparkles"></i>
+            <span class="nav-item-label">AI Visibility</span>
+          </button>
+          <button type="button" class="nav-item" data-route="geo-crawler">
+            <i data-lucide="bot"></i>
+            <span class="nav-item-label">Crawler &amp; llms.txt</span>
+          </button>
+          <button type="button" class="nav-item" data-route="geo-entity">
+            <i data-lucide="network"></i>
+            <span class="nav-item-label">Entity Analysis</span>
+          </button>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-section-label">Tools</div>
+          <button type="button" class="nav-item" data-route="tools-meta">
+            <i data-lucide="tags"></i>
+            <span class="nav-item-label">Meta Tag Analyzer</span>
+          </button>
+          <button type="button" class="nav-item" data-route="tools-schema">
+            <i data-lucide="braces"></i>
+            <span class="nav-item-label">Schema Validator</span>
+          </button>
+          <button type="button" class="nav-item" data-route="tools-robots">
+            <i data-lucide="file-code"></i>
+            <span class="nav-item-label">Robots.txt Checker</span>
+          </button>
+          <button type="button" class="nav-item" data-route="tools-sitemap">
+            <i data-lucide="git-fork"></i>
+            <span class="nav-item-label">Sitemap Checker</span>
+          </button>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-section-label">Workspace</div>
+          <button type="button" class="nav-item" data-route="reports">
+            <i data-lucide="file-spreadsheet"></i>
+            <span class="nav-item-label">Reports</span>
+          </button>
+          <button type="button" class="nav-item" data-route="settings">
+            <i data-lucide="settings"></i>
+            <span class="nav-item-label">Settings</span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span class="sidebar-footer-text">Clean-Slate Workspace</span>
+        <span class="text-mono" style="font-size:0.7rem;">Local</span>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open Menu">
+            <i data-lucide="menu" style="width:18px;height:18px;"></i>
+          </button>
+          <nav class="breadcrumbs" id="breadcrumbs" aria-label="Breadcrumb"></nav>
+          <div class="current-site-pill">
+            <span class="status-dot" id="topbarSiteDot"></span>
+            <span id="topbarDomainText">No website selected</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="topbar-search">
+            <i data-lucide="search"></i>
+            <input type="text" id="globalSearchInput" placeholder="Jump to module..." autocomplete="off" />
+            <div class="quick-search-results" id="quickSearchResults"></div>
+          </div>
+
+          <select id="dateRangeSelect" class="date-range-select" aria-label="Date Range">
+            <option value="7d">Last 7 days</option>
+            <option value="28d" selected>Last 28 days</option>
+            <option value="90d">Last 90 days</option>
+            <option value="all">All Time</option>
+          </select>
+
+          <button type="button" class="icon-btn" id="topbarThemeBtn" title="Toggle Light/Dark Theme" aria-label="Toggle Theme">
+            <i data-lucide="sun-moon" style="width:16px;height:16px;"></i>
+          </button>
+
+          <div class="popover-wrap">
+            <button type="button" class="icon-btn" id="notifBtn" aria-label="Activity Log" title="Activity Log">
+              <i data-lucide="bell" style="width:16px;height:16px;"></i>
+            </button>
+            <div class="notif-popover" id="notifPopover">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                <strong style="font-size:0.84rem;">Workspace Activity</strong>
+                <button type="button" id="clearActivityBtn" class="btn-ghost text-sm" style="height:24px;padding:0 6px;">Clear</button>
+              </div>
+              <div id="activityListContainer" class="compact-list"></div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="content-area" id="viewContainer"></main>
+    </div>
+  </div>
+
+  <!-- MODAL: Add Website -->
+  <div class="modal-overlay" id="addDomainModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 style="font-size:1rem;font-weight:700;">Add Website Property</h3>
+        <button type="button" class="btn-ghost" data-close-modal="addDomainModal"><i data-lucide="x" style="width:16px;height:16px;"></i></button>
+      </div>
+      <form id="addDomainForm">
+        <div class="form-group">
+          <label class="form-label" for="newDomainInput">Website Domain *</label>
+          <input type="text" id="newDomainInput" class="form-control" placeholder="e.g., https://yourdomain.com" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="newSiteNameInput">Property Name</label>
+          <input type="text" id="newSiteNameInput" class="form-control" placeholder="e.g., Main Website" />
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="addDomainModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Add Website</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Log Search Metrics -->
+  <div class="modal-overlay" id="logMetricsModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 style="font-size:1rem;font-weight:700;">Log Search Performance Metrics</h3>
+        <button type="button" class="btn-ghost" data-close-modal="logMetricsModal"><i data-lucide="x" style="width:16px;height:16px;"></i></button>
+      </div>
+      <p class="text-sm text-muted mb-3">Enter real metrics from Google Search Console or import a CSV (columns: <code>date,clicks,impressions,position,indexedPages</code>).</p>
+      <form id="logMetricsForm">
+        <div class="form-group">
+          <label class="form-label" for="metricDateInput">Date *</label>
+          <input type="date" id="metricDateInput" class="form-control" required />
+        </div>
+        <div class="grid-2" style="margin-bottom:0;">
+          <div class="form-group">
+            <label class="form-label" for="metricClicksInput">Organic Clicks *</label>
+            <input type="number" id="metricClicksInput" class="form-control" min="0" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="metricImprInput">Impressions *</label>
+            <input type="number" id="metricImprInput" class="form-control" min="0" required />
+          </div>
+        </div>
+        <div class="grid-2" style="margin-bottom:0;">
+          <div class="form-group">
+            <label class="form-label" for="metricPosInput">Avg Position *</label>
+            <input type="number" id="metricPosInput" class="form-control" min="1" step="0.1" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="metricIndexedInput">Indexed Pages</label>
+            <input type="number" id="metricIndexedInput" class="form-control" min="0" />
+          </div>
+        </div>
+        <div class="modal-footer" style="justify-content:space-between;">
+          <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
+            <i data-lucide="upload"></i><span>Import CSV</span>
+            <input type="file" id="metricsCsvUpload" accept=".csv" class="hidden" />
+          </label>
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="btn btn-secondary" data-close-modal="logMetricsModal">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Entry</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Add Keyword -->
+  <div class="modal-overlay" id="addKeywordModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 style="font-size:1rem;font-weight:700;">Add Keyword</h3>
+        <button type="button" class="btn-ghost" data-close-modal="addKeywordModal"><i data-lucide="x" style="width:16px;height:16px;"></i></button>
+      </div>
+      <form id="addKeywordForm">
+        <div class="form-group">
+          <label class="form-label" for="kwInputTerm">Keyword *</label>
+          <input type="text" id="kwInputTerm" class="form-control" required />
+        </div>
+        <div class="grid-2" style="margin-bottom:0;">
+          <div class="form-group">
+            <label class="form-label" for="kwInputVol">Search Volume *</label>
+            <input type="number" id="kwInputVol" class="form-control" min="0" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="kwInputKd">Keyword Difficulty (0–100) *</label>
+            <input type="number" id="kwInputKd" class="form-control" min="0" max="100" required />
+          </div>
+        </div>
+        <div class="grid-2" style="margin-bottom:0;">
+          <div class="form-group">
+            <label class="form-label" for="kwInputIntent">Search Intent</label>
+            <select id="kwInputIntent" class="form-control">
+              <option value="Informational">Informational</option>
+              <option value="Commercial">Commercial</option>
+              <option value="Transactional">Transactional</option>
+              <option value="Navigational">Navigational</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="kwInputCpc">CPC (USD)</label>
+            <input type="number" id="kwInputCpc" class="form-control" min="0" step="0.01" value="0" />
+          </div>
+        </div>
+        <div class="grid-2" style="margin-bottom:0;">
+          <div class="form-group">
+            <label class="form-label" for="kwInputComp">Competition</label>
+            <select id="kwInputComp" class="form-control">
+              <option value="Low">Low</option>
+              <option value="Medium">Medium</option>
+              <option value="High">High</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="kwInputCountry">Country</label>
+            <input type="text" id="kwInputCountry" class="form-control" value="US" maxlength="5" />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="addKeywordModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Add Keyword</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Add Backlink -->
+  <div class="modal-overlay" id="addBacklinkModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 style="font-size:1rem;font-weight:700;">Add Backlink</h3>
+        <button type="button" class="btn-ghost" data-close-modal="addBacklinkModal"><i data-lucide="x" style="width:16px;height:16px;"></i></button>
+      </div>
+      <form id="addBacklinkForm">
+        <div class="form-group">
+          <label class="form-label" for="blSourceInput">Source URL *</label>
+          <input type="url" id="blSourceInput" class="form-control" placeholder="https://referring-site.com/article" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="blTargetInput">Target URL *</label>
+          <input type="text" id="blTargetInput" class="form-control" placeholder="/your-page" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="blAnchorInput">Anchor Text *</label>
+          <input type="text" id="blAnchorInput" class="form-control" required />
+        </div>
+        <div class="grid-2" style="margin-bottom:0;">
+          <div class="form-group">
+            <label class="form-label" for="blTypeSelect">Link Type</label>
+            <select id="blTypeSelect" class="form-control">
+              <option value="Follow">Follow</option>
+              <option value="Nofollow">Nofollow</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="blDaInput">Domain Authority (Optional)</label>
+            <input type="number" id="blDaInput" class="form-control" min="0" max="100" />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="addBacklinkModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Backlink</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Log AI Visibility Check -->
+  <div class="modal-overlay" id="addGeoCheckModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 style="font-size:1rem;font-weight:700;">Log AI Visibility Check</h3>
+        <button type="button" class="btn-ghost" data-close-modal="addGeoCheckModal"><i data-lucide="x" style="width:16px;height:16px;"></i></button>
+      </div>
+      <form id="addGeoCheckForm">
+        <div class="form-group">
+          <label class="form-label" for="geoQueryInput">Prompt / Search Query *</label>
+          <input type="text" id="geoQueryInput" class="form-control" required />
+        </div>
+        <div class="grid-2" style="margin-bottom:0;">
+          <div class="form-group">
+            <label class="form-label" for="geoPlatformSelect">AI Platform *</label>
+            <select id="geoPlatformSelect" class="form-control">
+              <option value="ChatGPT">ChatGPT</option>
+              <option value="Perplexity">Perplexity</option>
+              <option value="Google AI Overviews">Google AI Overviews</option>
+              <option value="Gemini">Gemini</option>
+              <option value="Microsoft Copilot">Microsoft Copilot</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="geoDateInput">Check Date *</label>
+            <input type="date" id="geoDateInput" class="form-control" required />
+          </div>
+        </div>
+        <div class="grid-2" style="margin-bottom:0;">
+          <div class="form-group">
+            <label class="form-label" for="geoMentionedSelect">Brand Mentioned?</label>
+            <select id="geoMentionedSelect" class="form-control">
+              <option value="Yes">Yes</option>
+              <option value="No">No</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="geoCitedSelect">URL Cited?</label>
+            <select id="geoCitedSelect" class="form-control">
+              <option value="Yes">Yes</option>
+              <option value="No">No</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="geoNotesInput">Notes (Optional)</label>
+          <input type="text" id="geoNotesInput" class="form-control" />
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="addGeoCheckModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Log Check</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Confirm Action -->
+  <div class="modal-overlay" id="confirmModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="confirmModalTitle" style="font-size:1rem;font-weight:700;">Confirm Action</h3>
+      </div>
+      <p id="confirmModalMessage" class="text-sm text-muted"></p>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-modal="confirmModal">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirmModalProceed">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+</body>
+</html>
