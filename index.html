@@ -1,436 +1,256 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Origin SEO: Clean-Slate SEO, AEO &amp; GEO Intelligence</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
-  <script src="https://unpkg.com/lucide@0.446.0/dist/umd/lucide.min.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SearchPilot — SEO, AEO &amp; GEO Intelligence Platform</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js"></script>
+  <!-- Modular Stylesheets -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/sidebar.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/tables.css">
+  <link rel="stylesheet" href="css/modules.css">
+  <link rel="stylesheet" href="css/tools.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <!-- CDN Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
 </head>
 <body>
   <div class="app-shell" id="appShell">
-    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+    <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
 
-    <!-- Fixed Left Sidebar -->
-    <aside class="sidebar" id="sidebar" aria-label="Main Navigation">
+    <!-- Collapsible Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary Navigation">
       <div class="sidebar-header">
-        <a href="#overview" class="brand" data-route="overview">
-          <div class="brand-icon"><i data-lucide="compass" style="width:18px;height:18px;"></i></div>
-          <div class="brand-text">
-            <span class="brand-name">Origin SEO</span>
-            <span class="brand-tag">SEO · AEO · GEO Suite</span>
+        <a href="#dashboard" class="brand" data-route="dashboard">
+          <img src="assets/images/logo.svg" alt="SearchPilot Logo" class="brand-logo">
+          <div class="brand-meta">
+            <span class="brand-name">SearchPilot</span>
+            <span class="brand-tagline">SEO · AEO · GEO</span>
           </div>
         </a>
-        <button type="button" class="sidebar-collapse-btn" id="sidebarCollapseBtn" title="Toggle Sidebar" aria-label="Toggle Sidebar">
-          <i data-lucide="panel-left-close" style="width:16px;height:16px;"></i>
+        <button type="button" class="icon-btn sidebar-collapse-btn" id="sidebarCollapseBtn" title="Collapse sidebar" aria-label="Collapse sidebar">
+          <i data-lucide="panel-left-close"></i>
         </button>
       </div>
 
-      <!-- Website Selector -->
-      <div class="domain-switcher-wrap">
-        <div class="domain-switcher-label"><span>Active Website</span></div>
-        <div class="domain-select-row">
-          <select id="websiteSelector" class="domain-select" aria-label="Select Website"></select>
-          <button type="button" id="openAddDomainBtn" class="add-domain-btn" title="Add Website" aria-label="Add Website">
-            <i data-lucide="plus" style="width:15px;height:15px;"></i>
+      <div class="site-picker-wrap">
+        <label for="siteSelector" class="sr-only">Select active website</label>
+        <div class="site-picker-row">
+          <select id="siteSelector" class="select" aria-label="Active website"></select>
+          <button type="button" class="icon-btn" id="addSiteBtn" title="Add website" aria-label="Add website">
+            <i data-lucide="plus"></i>
           </button>
         </div>
       </div>
 
-      <nav class="sidebar-nav">
+      <nav class="sidebar-nav" id="sidebarNav">
         <div class="nav-section">
-          <button type="button" class="nav-item active" data-route="overview">
-            <i data-lucide="layout-dashboard"></i>
-            <span class="nav-item-label">Overview</span>
-          </button>
+          <div class="nav-section-label">Overview</div>
+          <button type="button" class="nav-link active" data-route="dashboard"><i data-lucide="layout-dashboard"></i><span>Dashboard</span></button>
+          <button type="button" class="nav-link" data-route="recommendations"><i data-lucide="lightbulb"></i><span>Recommendations</span></button>
         </div>
 
         <div class="nav-section">
-          <div class="nav-section-label">SEO</div>
-          <button type="button" class="nav-item" data-route="keyword-research">
-            <i data-lucide="search"></i>
-            <span class="nav-item-label">Keyword Research</span>
-          </button>
-          <button type="button" class="nav-item" data-route="website-audit">
-            <i data-lucide="shield-check"></i>
-            <span class="nav-item-label">Website Audit</span>
-          </button>
-          <button type="button" class="nav-item" data-route="backlinks">
-            <i data-lucide="link-2"></i>
-            <span class="nav-item-label">Backlink Tracker</span>
-          </button>
-          <button type="button" class="nav-item" data-route="onpage-seo">
-            <i data-lucide="file-check-2"></i>
-            <span class="nav-item-label">On-Page SEO</span>
-          </button>
+          <div class="nav-section-label">SEO Intelligence</div>
+          <button type="button" class="nav-link" data-route="keywords"><i data-lucide="key-round"></i><span>Keyword Research</span></button>
+          <button type="button" class="nav-link" data-route="rank-tracker"><i data-lucide="trending-up"></i><span>Rank Tracker</span></button>
+          <button type="button" class="nav-link" data-route="audit"><i data-lucide="shield-check"></i><span>Website Audit</span></button>
+          <button type="button" class="nav-link" data-route="crawler"><i data-lucide="spider"></i><span>Site Crawler</span></button>
+          <button type="button" class="nav-link" data-route="onpage"><i data-lucide="file-search"></i><span>On-Page SEO</span></button>
+          <button type="button" class="nav-link" data-route="backlinks"><i data-lucide="link-2"></i><span>Backlink Checker</span></button>
+          <button type="button" class="nav-link" data-route="competitors"><i data-lucide="swords"></i><span>Competitor Analysis</span></button>
+          <button type="button" class="nav-link" data-route="serp"><i data-lucide="search-check"></i><span>SERP Analysis</span></button>
+          <button type="button" class="nav-link" data-route="local-seo"><i data-lucide="map-pin"></i><span>Local SEO</span></button>
         </div>
 
         <div class="nav-section">
-          <div class="nav-section-label">AEO</div>
-          <button type="button" class="nav-item" data-route="aeo-analyzer">
-            <i data-lucide="message-square-quote"></i>
-            <span class="nav-item-label">Answer &amp; FAQ Analyzer</span>
-          </button>
-          <button type="button" class="nav-item" data-route="aeo-questions">
-            <i data-lucide="help-circle"></i>
-            <span class="nav-item-label">Question Tracker</span>
-          </button>
+          <div class="nav-section-label">AEO Intelligence</div>
+          <button type="button" class="nav-link" data-route="aeo-dashboard"><i data-lucide="message-square-quote"></i><span>AEO Dashboard</span></button>
+          <button type="button" class="nav-link" data-route="aeo-questions"><i data-lucide="help-circle"></i><span>Question Research</span></button>
+          <button type="button" class="nav-link" data-route="aeo-answer"><i data-lucide="check-circle-2"></i><span>Answer Optimization</span></button>
+          <button type="button" class="nav-link" data-route="aeo-faq"><i data-lucide="list-checks"></i><span>FAQ Analyzer</span></button>
+          <button type="button" class="nav-link" data-route="aeo-snippets"><i data-lucide="award"></i><span>Featured Snippets</span></button>
         </div>
 
         <div class="nav-section">
-          <div class="nav-section-label">GEO</div>
-          <button type="button" class="nav-item" data-route="geo-visibility">
-            <i data-lucide="sparkles"></i>
-            <span class="nav-item-label">AI Visibility</span>
-          </button>
-          <button type="button" class="nav-item" data-route="geo-crawler">
-            <i data-lucide="bot"></i>
-            <span class="nav-item-label">Crawler &amp; llms.txt</span>
-          </button>
-          <button type="button" class="nav-item" data-route="geo-entity">
-            <i data-lucide="network"></i>
-            <span class="nav-item-label">Entity Analysis</span>
-          </button>
+          <div class="nav-section-label">GEO Intelligence</div>
+          <button type="button" class="nav-link" data-route="geo-dashboard"><i data-lucide="sparkles"></i><span>GEO Dashboard</span></button>
+          <button type="button" class="nav-link" data-route="geo-visibility"><i data-lucide="eye"></i><span>AI Visibility</span></button>
+          <button type="button" class="nav-link" data-route="geo-mentions"><i data-lucide="at-sign"></i><span>Brand Mentions</span></button>
+          <button type="button" class="nav-link" data-route="geo-citations"><i data-lucide="quote"></i><span>Citation Tracker</span></button>
+          <button type="button" class="nav-link" data-route="geo-crawler"><i data-lucide="bot"></i><span>AI Crawler Checker</span></button>
+          <button type="button" class="nav-link" data-route="geo-entity"><i data-lucide="network"></i><span>Entity Analysis</span></button>
+          <button type="button" class="nav-link" data-route="geo-llms"><i data-lucide="file-text"></i><span>llms.txt Checker</span></button>
         </div>
 
         <div class="nav-section">
-          <div class="nav-section-label">Tools</div>
-          <button type="button" class="nav-item" data-route="tools-meta">
-            <i data-lucide="tags"></i>
-            <span class="nav-item-label">Meta Tag Analyzer</span>
-          </button>
-          <button type="button" class="nav-item" data-route="tools-schema">
-            <i data-lucide="braces"></i>
-            <span class="nav-item-label">Schema Validator</span>
-          </button>
-          <button type="button" class="nav-item" data-route="tools-robots">
-            <i data-lucide="file-code"></i>
-            <span class="nav-item-label">Robots.txt Checker</span>
-          </button>
-          <button type="button" class="nav-item" data-route="tools-sitemap">
-            <i data-lucide="git-fork"></i>
-            <span class="nav-item-label">Sitemap Checker</span>
-          </button>
+          <div class="nav-section-label">Content Intelligence</div>
+          <button type="button" class="nav-link" data-route="content-studio"><i data-lucide="pen-tool"></i><span>Content Studio</span></button>
+          <button type="button" class="nav-link" data-route="topic-clusters"><i data-lucide="git-branch"></i><span>Topic Clusters</span></button>
+          <button type="button" class="nav-link" data-route="content-gap"><i data-lucide="layers"></i><span>Content Gap</span></button>
+          <button type="button" class="nav-link" data-route="content-decay"><i data-lucide="trending-down"></i><span>Content Decay</span></button>
+          <button type="button" class="nav-link" data-route="internal-links"><i data-lucide="share-2"></i><span>Internal Linking</span></button>
         </div>
 
         <div class="nav-section">
-          <div class="nav-section-label">Workspace</div>
-          <button type="button" class="nav-item" data-route="reports">
-            <i data-lucide="file-spreadsheet"></i>
-            <span class="nav-item-label">Reports</span>
-          </button>
-          <button type="button" class="nav-item" data-route="settings">
-            <i data-lucide="settings"></i>
-            <span class="nav-item-label">Settings</span>
-          </button>
+          <div class="nav-section-label">SEO Tools</div>
+          <button type="button" class="nav-link" data-route="tool-meta"><i data-lucide="tags"></i><span>Meta Tag Analyzer</span></button>
+          <button type="button" class="nav-link" data-route="tool-schema"><i data-lucide="braces"></i><span>Schema Validator</span></button>
+          <button type="button" class="nav-link" data-route="tool-robots"><i data-lucide="file-code"></i><span>Robots.txt Checker</span></button>
+          <button type="button" class="nav-link" data-route="tool-sitemap"><i data-lucide="git-fork"></i><span>Sitemap Analyzer</span></button>
+          <button type="button" class="nav-link" data-route="tool-redirect"><i data-lucide="corner-up-right"></i><span>Redirect Checker</span></button>
+          <button type="button" class="nav-link" data-route="tool-density"><i data-lucide="percent"></i><span>Keyword Density</span></button>
+          <button type="button" class="nav-link" data-route="tool-serp-preview"><i data-lucide="monitor"></i><span>SERP Preview</span></button>
+          <button type="button" class="nav-link" data-route="tool-faq-gen"><i data-lucide="message-circle-question"></i><span>FAQ Generator</span></button>
+          <button type="button" class="nav-link" data-route="tool-title-gen"><i data-lucide="heading"></i><span>Title Generator</span></button>
+          <button type="button" class="nav-link" data-route="tool-desc-gen"><i data-lucide="align-left"></i><span>Description Generator</span></button>
+          <button type="button" class="nav-link" data-route="tools-all"><i data-lucide="wrench"></i><span>All 20 SEO Tools</span></button>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-section-label">Reports</div>
+          <button type="button" class="nav-link" data-route="reports"><i data-lucide="file-bar-chart-2"></i><span>SEO Reports</span></button>
+          <button type="button" class="nav-link" data-route="audit-history"><i data-lucide="history"></i><span>Audit History</span></button>
+          <button type="button" class="nav-link" data-route="saved-keywords"><i data-lucide="bookmark"></i><span>Saved Keywords</span></button>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-section-label">Settings</div>
+          <button type="button" class="nav-link" data-route="settings"><i data-lucide="globe"></i><span>Website Settings</span></button>
+          <button type="button" class="nav-link" data-route="integrations"><i data-lucide="plug"></i><span>Integrations</span></button>
+          <button type="button" class="nav-link" data-route="preferences"><i data-lucide="sliders-horizontal"></i><span>Preferences</span></button>
         </div>
       </nav>
 
       <div class="sidebar-footer">
-        <span class="sidebar-footer-text">Clean-Slate Workspace</span>
-        <span class="text-mono" style="font-size:0.7rem;">Local</span>
+        <span class="live-dot"></span>
+        <span class="sidebar-footer-text">LocalStorage Ready</span>
       </div>
     </aside>
 
-    <!-- Main Workspace -->
+    <!-- Main Wrapper -->
     <div class="main-wrapper">
       <header class="topbar">
         <div class="topbar-left">
-          <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open Menu">
-            <i data-lucide="menu" style="width:18px;height:18px;"></i>
+          <button type="button" class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
+            <i data-lucide="menu"></i>
           </button>
-          <nav class="breadcrumbs" id="breadcrumbs" aria-label="Breadcrumb"></nav>
-          <div class="current-site-pill">
-            <span class="status-dot" id="topbarSiteDot"></span>
-            <span id="topbarDomainText">No website selected</span>
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <span class="crumb-group" id="crumbGroup">Overview</span>
+            <i data-lucide="chevron-right"></i>
+            <span class="crumb-current" id="crumbCurrent">Dashboard</span>
+          </nav>
+        </div>
+
+        <div class="topbar-center">
+          <div class="global-search-wrap">
+            <i data-lucide="search" class="search-icon"></i>
+            <input type="search" id="globalSearch" class="global-search-input" placeholder="Search modules, tools, reports..." autocomplete="off">
+            <div class="search-dropdown hidden" id="globalSearchDropdown"></div>
           </div>
         </div>
 
         <div class="topbar-right">
-          <div class="topbar-search">
-            <i data-lucide="search"></i>
-            <input type="text" id="globalSearchInput" placeholder="Jump to module..." autocomplete="off" />
-            <div class="quick-search-results" id="quickSearchResults"></div>
-          </div>
-
-          <select id="dateRangeSelect" class="date-range-select" aria-label="Date Range">
-            <option value="7d">Last 7 days</option>
-            <option value="28d" selected>Last 28 days</option>
-            <option value="90d">Last 90 days</option>
-            <option value="all">All Time</option>
+          <select id="globalCountrySelect" class="select compact-select desktop-only" aria-label="Target country">
+            <option value="US">US</option>
+            <option value="GB">UK</option>
+            <option value="IN">IN</option>
+            <option value="CA">CA</option>
+            <option value="AU">AU</option>
+            <option value="DE">DE</option>
           </select>
-
-          <button type="button" class="icon-btn" id="topbarThemeBtn" title="Toggle Light/Dark Theme" aria-label="Toggle Theme">
-            <i data-lucide="sun-moon" style="width:16px;height:16px;"></i>
+          <select id="globalDateSelect" class="select compact-select desktop-only" aria-label="Date range">
+            <option value="7d">Last 7d</option>
+            <option value="28d" selected>Last 28d</option>
+            <option value="90d">Last 90d</option>
+            <option value="12m">Last 12m</option>
+          </select>
+          <button type="button" class="icon-btn" id="themeToggleBtn" title="Toggle theme" aria-label="Toggle theme">
+            <i data-lucide="moon"></i>
           </button>
-
-          <div class="popover-wrap">
-            <button type="button" class="icon-btn" id="notifBtn" aria-label="Activity Log" title="Activity Log">
-              <i data-lucide="bell" style="width:16px;height:16px;"></i>
+          <div class="notif-wrap">
+            <button type="button" class="icon-btn" id="notifBtn" title="Notifications" aria-label="Notifications">
+              <i data-lucide="bell"></i>
+              <span class="notif-dot hidden" id="notifDot"></span>
             </button>
-            <div class="notif-popover" id="notifPopover">
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-                <strong style="font-size:0.84rem;">Workspace Activity</strong>
-                <button type="button" id="clearActivityBtn" class="btn-ghost text-sm" style="height:24px;padding:0 6px;">Clear</button>
+            <div class="popover hidden" id="notifPopover">
+              <div class="popover-header">
+                <strong>Notifications</strong>
+                <button type="button" class="text-btn" id="clearNotifsBtn">Clear</button>
               </div>
-              <div id="activityListContainer" class="compact-list"></div>
+              <div class="popover-body" id="notifList"></div>
             </div>
           </div>
+          <button type="button" class="avatar-btn" id="profileBtn" title="Settings & Preferences" aria-label="Profile & Settings">SP</button>
         </div>
       </header>
 
-      <main class="content-area" id="viewContainer"></main>
+      <main class="main-content" id="mainContent" tabindex="-1"></main>
+
+      <!-- Mobile Sticky Bottom Navigation -->
+      <nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="Quick Mobile Navigation">
+        <button type="button" class="bottom-nav-btn active" data-route="dashboard"><i data-lucide="layout-dashboard"></i><span>Home</span></button>
+        <button type="button" class="bottom-nav-btn" data-route="keywords"><i data-lucide="key-round"></i><span>SEO</span></button>
+        <button type="button" class="bottom-nav-btn" data-route="aeo-dashboard"><i data-lucide="message-square-quote"></i><span>AEO</span></button>
+        <button type="button" class="bottom-nav-btn" data-route="geo-dashboard"><i data-lucide="sparkles"></i><span>GEO</span></button>
+        <button type="button" class="bottom-nav-btn" data-route="tools-all"><i data-lucide="wrench"></i><span>Tools</span></button>
+      </nav>
     </div>
   </div>
 
-  <!-- MODAL: Add Website -->
-  <div class="modal-overlay" id="addDomainModal" role="dialog" aria-modal="true">
-    <div class="modal-box">
+  <!-- Reusable Modal -->
+  <div class="modal-overlay hidden" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
       <div class="modal-header">
-        <h3 style="font-size:1rem;font-weight:700;">Add Website Property</h3>
-        <button type="button" class="btn-ghost" data-close-modal="addDomainModal"><i data-lucide="x" style="width:16px;height:16px;"></i></button>
+        <h3 id="modalTitle">Dialog</h3>
+        <button type="button" class="icon-btn" id="modalCloseBtn" aria-label="Close modal">
+          <i data-lucide="x"></i>
+        </button>
       </div>
-      <form id="addDomainForm">
-        <div class="form-group">
-          <label class="form-label" for="newDomainInput">Website Domain *</label>
-          <input type="text" id="newDomainInput" class="form-control" placeholder="e.g., https://yourdomain.com" required />
-        </div>
-        <div class="form-group">
-          <label class="form-label" for="newSiteNameInput">Property Name</label>
-          <input type="text" id="newSiteNameInput" class="form-control" placeholder="e.g., Main Website" />
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-close-modal="addDomainModal">Cancel</button>
-          <button type="submit" class="btn btn-primary">Add Website</button>
-        </div>
-      </form>
+      <div class="modal-body" id="modalBody"></div>
     </div>
   </div>
 
-  <!-- MODAL: Log Search Metrics -->
-  <div class="modal-overlay" id="logMetricsModal" role="dialog" aria-modal="true">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h3 style="font-size:1rem;font-weight:700;">Log Search Performance Metrics</h3>
-        <button type="button" class="btn-ghost" data-close-modal="logMetricsModal"><i data-lucide="x" style="width:16px;height:16px;"></i></button>
-      </div>
-      <p class="text-sm text-muted mb-3">Enter real metrics from Google Search Console or import a CSV (columns: <code>date,clicks,impressions,position,indexedPages</code>).</p>
-      <form id="logMetricsForm">
-        <div class="form-group">
-          <label class="form-label" for="metricDateInput">Date *</label>
-          <input type="date" id="metricDateInput" class="form-control" required />
-        </div>
-        <div class="grid-2" style="margin-bottom:0;">
-          <div class="form-group">
-            <label class="form-label" for="metricClicksInput">Organic Clicks *</label>
-            <input type="number" id="metricClicksInput" class="form-control" min="0" required />
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="metricImprInput">Impressions *</label>
-            <input type="number" id="metricImprInput" class="form-control" min="0" required />
-          </div>
-        </div>
-        <div class="grid-2" style="margin-bottom:0;">
-          <div class="form-group">
-            <label class="form-label" for="metricPosInput">Avg Position *</label>
-            <input type="number" id="metricPosInput" class="form-control" min="1" step="0.1" required />
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="metricIndexedInput">Indexed Pages</label>
-            <input type="number" id="metricIndexedInput" class="form-control" min="0" />
-          </div>
-        </div>
-        <div class="modal-footer" style="justify-content:space-between;">
-          <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
-            <i data-lucide="upload"></i><span>Import CSV</span>
-            <input type="file" id="metricsCsvUpload" accept=".csv" class="hidden" />
-          </label>
-          <div style="display:flex;gap:8px;">
-            <button type="button" class="btn btn-secondary" data-close-modal="logMetricsModal">Cancel</button>
-            <button type="submit" class="btn btn-primary">Save Entry</button>
-          </div>
-        </div>
-      </form>
-    </div>
-  </div>
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
-  <!-- MODAL: Add Keyword -->
-  <div class="modal-overlay" id="addKeywordModal" role="dialog" aria-modal="true">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h3 style="font-size:1rem;font-weight:700;">Add Keyword</h3>
-        <button type="button" class="btn-ghost" data-close-modal="addKeywordModal"><i data-lucide="x" style="width:16px;height:16px;"></i></button>
-      </div>
-      <form id="addKeywordForm">
-        <div class="form-group">
-          <label class="form-label" for="kwInputTerm">Keyword *</label>
-          <input type="text" id="kwInputTerm" class="form-control" required />
-        </div>
-        <div class="grid-2" style="margin-bottom:0;">
-          <div class="form-group">
-            <label class="form-label" for="kwInputVol">Search Volume *</label>
-            <input type="number" id="kwInputVol" class="form-control" min="0" required />
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="kwInputKd">Keyword Difficulty (0–100) *</label>
-            <input type="number" id="kwInputKd" class="form-control" min="0" max="100" required />
-          </div>
-        </div>
-        <div class="grid-2" style="margin-bottom:0;">
-          <div class="form-group">
-            <label class="form-label" for="kwInputIntent">Search Intent</label>
-            <select id="kwInputIntent" class="form-control">
-              <option value="Informational">Informational</option>
-              <option value="Commercial">Commercial</option>
-              <option value="Transactional">Transactional</option>
-              <option value="Navigational">Navigational</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="kwInputCpc">CPC (USD)</label>
-            <input type="number" id="kwInputCpc" class="form-control" min="0" step="0.01" value="0" />
-          </div>
-        </div>
-        <div class="grid-2" style="margin-bottom:0;">
-          <div class="form-group">
-            <label class="form-label" for="kwInputComp">Competition</label>
-            <select id="kwInputComp" class="form-control">
-              <option value="Low">Low</option>
-              <option value="Medium">Medium</option>
-              <option value="High">High</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="kwInputCountry">Country</label>
-            <input type="text" id="kwInputCountry" class="form-control" value="US" maxlength="5" />
-          </div>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-close-modal="addKeywordModal">Cancel</button>
-          <button type="submit" class="btn btn-primary">Add Keyword</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- MODAL: Add Backlink -->
-  <div class="modal-overlay" id="addBacklinkModal" role="dialog" aria-modal="true">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h3 style="font-size:1rem;font-weight:700;">Add Backlink</h3>
-        <button type="button" class="btn-ghost" data-close-modal="addBacklinkModal"><i data-lucide="x" style="width:16px;height:16px;"></i></button>
-      </div>
-      <form id="addBacklinkForm">
-        <div class="form-group">
-          <label class="form-label" for="blSourceInput">Source URL *</label>
-          <input type="url" id="blSourceInput" class="form-control" placeholder="https://referring-site.com/article" required />
-        </div>
-        <div class="form-group">
-          <label class="form-label" for="blTargetInput">Target URL *</label>
-          <input type="text" id="blTargetInput" class="form-control" placeholder="/your-page" required />
-        </div>
-        <div class="form-group">
-          <label class="form-label" for="blAnchorInput">Anchor Text *</label>
-          <input type="text" id="blAnchorInput" class="form-control" required />
-        </div>
-        <div class="grid-2" style="margin-bottom:0;">
-          <div class="form-group">
-            <label class="form-label" for="blTypeSelect">Link Type</label>
-            <select id="blTypeSelect" class="form-control">
-              <option value="Follow">Follow</option>
-              <option value="Nofollow">Nofollow</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="blDaInput">Domain Authority (Optional)</label>
-            <input type="number" id="blDaInput" class="form-control" min="0" max="100" />
-          </div>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-close-modal="addBacklinkModal">Cancel</button>
-          <button type="submit" class="btn btn-primary">Save Backlink</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- MODAL: Log AI Visibility Check -->
-  <div class="modal-overlay" id="addGeoCheckModal" role="dialog" aria-modal="true">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h3 style="font-size:1rem;font-weight:700;">Log AI Visibility Check</h3>
-        <button type="button" class="btn-ghost" data-close-modal="addGeoCheckModal"><i data-lucide="x" style="width:16px;height:16px;"></i></button>
-      </div>
-      <form id="addGeoCheckForm">
-        <div class="form-group">
-          <label class="form-label" for="geoQueryInput">Prompt / Search Query *</label>
-          <input type="text" id="geoQueryInput" class="form-control" required />
-        </div>
-        <div class="grid-2" style="margin-bottom:0;">
-          <div class="form-group">
-            <label class="form-label" for="geoPlatformSelect">AI Platform *</label>
-            <select id="geoPlatformSelect" class="form-control">
-              <option value="ChatGPT">ChatGPT</option>
-              <option value="Perplexity">Perplexity</option>
-              <option value="Google AI Overviews">Google AI Overviews</option>
-              <option value="Gemini">Gemini</option>
-              <option value="Microsoft Copilot">Microsoft Copilot</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="geoDateInput">Check Date *</label>
-            <input type="date" id="geoDateInput" class="form-control" required />
-          </div>
-        </div>
-        <div class="grid-2" style="margin-bottom:0;">
-          <div class="form-group">
-            <label class="form-label" for="geoMentionedSelect">Brand Mentioned?</label>
-            <select id="geoMentionedSelect" class="form-control">
-              <option value="Yes">Yes</option>
-              <option value="No">No</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="geoCitedSelect">URL Cited?</label>
-            <select id="geoCitedSelect" class="form-control">
-              <option value="Yes">Yes</option>
-              <option value="No">No</option>
-            </select>
-          </div>
-        </div>
-        <div class="form-group">
-          <label class="form-label" for="geoNotesInput">Notes (Optional)</label>
-          <input type="text" id="geoNotesInput" class="form-control" />
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-close-modal="addGeoCheckModal">Cancel</button>
-          <button type="submit" class="btn btn-primary">Log Check</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- MODAL: Confirm Action -->
-  <div class="modal-overlay" id="confirmModal" role="dialog" aria-modal="true">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h3 id="confirmModalTitle" style="font-size:1rem;font-weight:700;">Confirm Action</h3>
-      </div>
-      <p id="confirmModalMessage" class="text-sm text-muted"></p>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-close-modal="confirmModal">Cancel</button>
-        <button type="button" class="btn btn-danger" id="confirmModalProceed">Confirm</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="toast-container" id="toastContainer"></div>
-
+  <!-- Modular JS Files (26 files, zero build step) -->
+  <script src="js/storage.js" defer></script>
+  <script src="js/utils.js" defer></script>
+  <script src="js/api.js" defer></script>
+  <script src="js/router.js" defer></script>
+  <script src="js/navigation.js" defer></script>
+  <script src="js/dashboard.js" defer></script>
+  <script src="js/seo.js" defer></script>
+  <script src="js/keywords.js" defer></script>
+  <script src="js/rank-tracker.js" defer></script>
+  <script src="js/audit.js" defer></script>
+  <script src="js/crawler.js" defer></script>
+  <script src="js/onpage.js" defer></script>
+  <script src="js/backlinks.js" defer></script>
+  <script src="js/competitors.js" defer></script>
+  <script src="js/serp.js" defer></script>
+  <script src="js/local-seo.js" defer></script>
+  <script src="js/aeo.js" defer></script>
+  <script src="js/geo.js" defer></script>
+  <script src="js/content.js" defer></script>
+  <script src="js/internal-links.js" defer></script>
+  <script src="js/topic-clusters.js" defer></script>
+  <script src="js/tools.js" defer></script>
+  <script src="js/recommendations.js" defer></script>
+  <script src="js/reports.js" defer></script>
+  <script src="js/settings.js" defer></script>
+  <script src="js/app.js" defer></script>
 </body>
 </html>
